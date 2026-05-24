@@ -56,7 +56,7 @@ public class Timetable {
             return new ArrayList<>();
         }
 
-        return sessions;
+        return new ArrayList<>(sessions);
     }
 
     public List<CounterOfTrainings> getCountByCoaches() {
@@ -89,7 +89,7 @@ public class Timetable {
         result.sort(new Comparator<CounterOfTrainings>() {
             @Override
             public int compare(CounterOfTrainings o1, CounterOfTrainings o2) {
-                return o2.getCount() - o1.getCount();
+                return Integer.compare(o2.getCount(), o1.getCount());
             }
         });
 
